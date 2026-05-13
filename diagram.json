@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Elif Özel",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -22.2, "left": 185.2, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 19.8, "left": -173.4, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -36,
+      "left": 280.2,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 65.9, "left": 403, "attrs": {} }
+  ],
+  "connections": [
+    [ "bb1:12t.d", "uno:6", "purple", [ "v0" ] ],
+    [ "bb1:11t.d", "uno:GND.3", "green", [ "v115.2", "h-297.6" ] ],
+    [ "pot1:SIG", "uno:A0", "green", [ "v0" ] ],
+    [ "pot1:GND", "uno:GND.2", "black", [ "v115.2", "h-220.8" ] ],
+    [ "pot1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "bz1:1", "bb1:11t.c", "", [ "$bb" ] ],
+    [ "bz1:2", "bb1:12t.c", "", [ "$bb" ] ],
+    [ "pot1:GND", "bb1:24b.j", "", [ "$bb" ] ],
+    [ "pot1:SIG", "bb1:25b.j", "", [ "$bb" ] ],
+    [ "pot1:VCC", "bb1:26b.j", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
